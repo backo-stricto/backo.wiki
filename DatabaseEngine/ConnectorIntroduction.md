@@ -233,6 +233,23 @@ end user point of view: only a description of expected fields and where to find
 them is provided, but the execution flow is completely managed by the
 `DatabaseEngine`.
 
+As you might have guessed, because `referenced_item` is actually a
+`DatabaseItem`, it is possible to reference items coming from any type of
+database, only specifying the specific `connection` that will be used by the
+attribute. This means the `LdapItem` can reference items coming from a YAML
+file, an SQL database or anything else. This will be detailed in a future
+example.
+
+Also note that the `DatabaseEngine` only handles the representation of the
+reference in the field itself: it is not possible to create, update or delete a
+remote object from a reference. If an item is added to a database ref list, the
+`DatabaseEngine` only performs requests to update the list of reference for the
+current item in the database, if required (e.g. adding a new `member=<DN>`
+attribute in the group entry), but it does not ensure the update of the
+reference in the remote item. This logical part is indeed handled by `backo`
+itself, once all `Ref`s and `RefList`s have been properly initialized with valid
+`_id`s by the `DatabaseEngine`. 
+
 # How the DatabaseEngine works
 
 ```mermaid
