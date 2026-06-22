@@ -18,7 +18,7 @@ also match the database structure. For example:
 However, if you need any transformation of the database result (i.e. renaming a
 field, search for an attribute in a field at a custom path, etc), you'll need to
 extend the basic connector with custom attributes, as specified in the [Advanced
-Connector Tutorial](#advanced-connector-tutorial).
+Connector Tutorial](AdvancedConnectorTutorial).
 
 ## Connection
 
@@ -537,4 +537,4 @@ with a static structure that do not match the desired `Item` schema.
 To handle such cases, the `DatabaseEngine` support the implementation of custom
 `DatabaseAttribute`s that allows to specify how to map each attribute to the
 backend database. This is detailed in the [Advanced Connector
-Tutorial](#advanced-connector-tutorial).
+Tutorial](AdvancedConnectorTutorial).

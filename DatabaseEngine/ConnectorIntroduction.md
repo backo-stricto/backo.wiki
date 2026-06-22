@@ -104,7 +104,7 @@ as `_id`s to perform search, creation, update, or any other operation.
 The `model` is empty because no custom attribute is needed: the generate
 JSON-like dict will exactly match the structure of item objects.
 
-See the [Basic Connector Tutorial](Basic-connector-tutorial) for an example
+See the [Basic Connector Tutorial](BasicConnectorTutorial) for an example
 implementation.
 
 ## A YAML example with extra features
@@ -122,8 +122,8 @@ This example is the same as before, but the `YamlAttribute` specifies that the
 value associated to the key `name` must be used as `login` in the built `Item`.
 The base Yaml object is still used as a base for the returned value.
 
-See the [Advanced Connector Tutorial](Advanced-connector-tutorial) for an
-example implementation.
+See the [Advanced Connector Tutorial](AdvancedConnectorTutorial) for an example
+implementation.
 
 ## A simple LDAP example
 
@@ -338,6 +338,6 @@ operation from requests, but it is not concerned about models and attributes: it
 is the responsibility of each attribute to build valid requests.
 
 Implementation examples for YAML are provided in the [Basic Connector
-Tutorial](Basic-connector-tutorial) and [Advanced Connector
-Tutorial](Advanced-connector-tutorial).
+Tutorial](BasicConnectorTutorial) and [Advanced Connector
+Tutorial](AdvancedConnectorTutorial).
 

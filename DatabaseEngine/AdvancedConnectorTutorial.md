@@ -1,11 +1,11 @@
 # Tutorial: Implementing custom attributes for the YAML database connection
 
 The `YamlEngine` defined in the [Basic Connector
-Tutorial](#basic-connector-tutorial) can retrieve complete items from a YAML
-file, assuming the structure of objects in the file matches exactly the
-structure of the expected `DatabaseItem`. But what if we want to load a custom
-`DatabaseItem` from an already existing YAML file that does not match the
-expected `Item` specification, e.g. some config files used by other application?
+Tutorial](BasicConnectorTutorial) can retrieve complete items from a YAML file,
+assuming the structure of objects in the file matches exactly the structure of
+the expected `DatabaseItem`. But what if we want to load a custom `DatabaseItem`
+from an already existing YAML file that does not match the expected `Item`
+specification, e.g. some config files used by other application?
 
 As a first simple example, we will define a `YamlAttribute` that allows us to
 fetch a value from a field at a different path from the current one in the
