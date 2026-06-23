@@ -339,6 +339,30 @@ loaded as follows to generate the final JSON-like dict:
 }
 ```
 
+Each attribute is even allowed to build a structured set of request. Considering
+the item:
+```python
+{
+    "data": data_attribute
+}
+```
+the following requests might be built:
+```python
+{
+    "data": [request0, {"req1": request1, "req2": request2}]
+}
+```
+
+Each request will be executed by the engine so that the loaded item is:
+```python
+{
+    "data": attribute1.load(
+            base_response,
+            [response0, {"req1": response1, "req2": response2}]
+        )
+}
+```
+
 Notice that in most cases, the base `item_mapper` request is enough, and
 database attributes will look for values in the base response. The ability to
 modify the base request allows to perform a single fined-tuned request, while
