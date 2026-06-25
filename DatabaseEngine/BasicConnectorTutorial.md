@@ -56,10 +56,9 @@ that will store results of search operations.
 # yaml/request.py
 
 from dataclasses import dataclass
-from ..database.request import DatabaseSearchRequest
 
 @dataclass
-class YamlSearchRequest(DatabaseSearchRequest):
+class YamlSearchRequest:
     path: list[str|int]
 
 @dataclass
@@ -207,7 +206,7 @@ containing the new ID of the created item.
 ...
 
 @dataclass
-class YamlCreateRequest(DatabaseCreateRequest):
+class YamlCreateRequest:
     path: list[str|int]
     value: Any
     created_id: str|None = None
@@ -222,6 +221,7 @@ The previous `MapByKey` item mapper can be extended to support item creation:
 ```python
 # yaml/item.py
 
+import copy
 ...
 
 from .request import YamlSearchRequest, YamlCreateRequest
@@ -232,9 +232,11 @@ class MapByKey(ItemMapper):
 
     ...
 
-    def create_request(self, item_value):
+    def create_request(self, value):
         _id = self.generate_id()
-        return YamlCreateRequest([_id], item_value, _id)
+        # Use a deep copy of values for the base request so that attributes can
+        # modify it later without side effects
+        return YamlCreateRequest([_id], copy.deepcopy(value), _id)
 ```
 
 In the case of YAML, we use the `generated_id` method to created a unique id. In
@@ -307,13 +309,9 @@ executed.
 
 ...
 
-from ..database.request import DatabaseSearchRequest, DatabaseCreateRequest, DatabaseDeleteRequest
-
-...
-
 
 @dataclass
-class YamlDeleteRequest(DatabaseDeleteRequest):
+class YamlDeleteRequest:
     path: list[str|int]
 
 
@@ -414,18 +412,9 @@ is currently nothing to return from the update operation in the response.
 
 ...
 
-from ..database.request import (
-    DatabaseSearchRequest,
-    DatabaseCreateRequest,
-    DatabaseDeleteRequest,
-    DatabaseUpdateRequest,
-)
-
-...
-
 
 @dataclass
-class YamlUpdateRequest(DatabaseUpdateRequest):
+class YamlUpdateRequest:
     path: list[str|int]
     value: Any
 
@@ -484,7 +473,9 @@ class YamlKey(IdMapper):
     ...
 
     def update_request(self, _id, value):
-        return YamlUpdateRequest([_id], value)
+        # Use a deep copy of values for the base request so that attributes can
+        # modify it later without side effects
+        return YamlUpdateRequest([_id], copy.deepcopy(value))
 ```
 
 The `YamlEngine` can now perform item updates:
