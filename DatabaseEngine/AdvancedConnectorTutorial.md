@@ -62,6 +62,7 @@ from ..database.item import ItemMapper, DatabaseItem, DatabaseAttribute
 
 class YamlAttribute(DatabaseAttribute):
     def __init__(self, path):
+        super().__init__()
         """
         :param attribute: Name of the field to load from the Yaml file
         """
