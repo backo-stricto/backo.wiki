@@ -180,9 +180,7 @@ user_database = LdapItem(
             "groups": ReverseRefList(
                 referenced_item=LdapItem(
                     item_mapper=MapByAttribute("gidNumber", base_dn="ou=groups,cn=example,cn=org"),
-                    model={
-                        "members": Attribute("member")
-                    }
+                    model=Attribute("member")
                     )
                 reverse=DNInAttributeList("member")
             )
